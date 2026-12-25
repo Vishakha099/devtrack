@@ -8,6 +8,8 @@ app.use(express.json());
 app.use(cookieParser());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/applications', require('./routes/applications'));
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../client/dist')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
