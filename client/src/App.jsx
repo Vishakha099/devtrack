@@ -45,7 +45,7 @@ export default function App() {
   const button = 'w-full bg-blue-600 text-white rounded p-2';
 
   return (
-    <main className="max-w-sm mx-auto mt-20 p-4 space-y-4">
+   <main className={`${user ? 'max-w-6xl' : 'max-w-sm'} mx-auto mt-10 p-4 space-y-4`}>
       <h1 className="text-2xl font-bold">DevTrack</h1>
       {error && <p className="text-red-600">{error}</p>}
 

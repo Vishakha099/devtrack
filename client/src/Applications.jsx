@@ -46,16 +46,31 @@ export default function Applications() {
         <button className="w-full bg-green-600 text-white rounded p-2">Add application</button>
       </form>
       {error && <p className="text-red-600">{error}</p>}
-      {items.map(item => (
-        <div key={item._id} className="border rounded p-3 space-y-2">
-          <p><b>{item.company}</b>: {item.role}</p>
-          <select className="border rounded p-1" value={item.status}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+  {statuses.map(status => (
+    <div key={status} className="border rounded p-2 min-h-40 space-y-2"
+      onDragOver={e => e.preventDefault()}
+      onDrop={e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('id');
+        if (items.some(i => i._id === id)) run('/' + id, 'PATCH', { status });
+      }}>
+      <h2 className="font-bold capitalize">{status}</h2>
+      {items.filter(item => item.status === status).map(item => (
+        <div key={item._id} draggable
+          onDragStart={e => e.dataTransfer.setData('id', item._id)}
+          className="border rounded p-2 space-y-2 cursor-move">
+          <p className="break-words"><b>{item.company}</b><br />{item.role}</p>
+          <select className="border rounded p-1 w-full" value={item.status}
             onChange={e => run('/' + item._id, 'PATCH', { status: e.target.value })}>
             {statuses.map(s => <option key={s}>{s}</option>)}
           </select>
-          <button className="ml-3 text-red-600" onClick={() => run('/' + item._id, 'DELETE')}>Delete</button>
+          <button className="text-red-600" onClick={() => run('/' + item._id, 'DELETE')}>Delete</button>
         </div>
       ))}
+    </div>
+  ))}
+</div>
     </section>
   );
 }
