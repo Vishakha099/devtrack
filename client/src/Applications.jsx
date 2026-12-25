@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Dashboard from './Dashboard';
 
 async function request(url = '', method = 'GET', body) {
   const res = await fetch('/api/applications' + url, {
@@ -40,6 +41,7 @@ export default function Applications() {
 
   return (
     <section className="space-y-3">
+      <Dashboard items={items} />
       <form onSubmit={add} className="space-y-2">
         <input className="w-full border rounded p-2" name="company" placeholder="Company" required />
         <input className="w-full border rounded p-2" name="role" placeholder="Role" required />
